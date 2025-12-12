@@ -1,0 +1,177 @@
+@import "open-color/open-color.scss";
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  /* added line */
+  user-select: none;
+}
+
+.card-link {
+  width: 100%;
+  height: 100%;
+
+  .card-link-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+
+    .card-link-img {
+      width: 37.5%;
+      object-fit: cover;
+      border-radius: 15px 0 0 15px;
+    }
+
+    .card-link-text {
+      // width: 62.5%;
+      width: calc(62.5% - 20px);
+      margin: 10px;
+      flex: 1;
+
+      .card-link-url {
+        display: flex;
+        font-size: 12px;
+        color: #9e9696;
+
+        .card-link-icon {
+          width: 15px;
+          margin-right: 5px;
+        }
+
+        .card-link-url-text {
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+      }
+
+      .card-link-title {
+        margin: 10px 0;
+        font-size: 16px;
+        font-weight: 600;
+        word-break: break-all;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+
+      .card-link-description {
+        word-break: break-all;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        font-size: 11px;
+        color: grey;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.LoadingMessage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  .Spinner {
+    font-size: 2.8em;
+  }
+
+  .LoadingMessage-text {
+    margin-top: 1em;
+    font-size: 0.8em;
+  }
+}
+
+.LoadingMessage--dark {
+  background-color: #121212;
+  color: #ced4da;
+}
+
+// 一些输入文本时候样式的样式
+.ql-container {
+  height: initial;
+  z-index: 999 !important;
+}
+
+.ql-editor {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.25;
+  overflow-y: hidden;
+  text-align: inherit;
+  * {
+    background: none !important;
+  }
+
+  .ql-size-10px {
+    font-size: 10px;
+  }
+  .ql-size-16px {
+    font-size: 16px;
+  }
+  .ql-size-24px {
+    font-size: 24px;
+  }
+  .ql-size-32px {
+    font-size: 32px;
+  }
+  @for $i from 10 through 100 {
+    $size: $i; // 生成8px，16px, 24px, 32px, 40px
+    .ql-size-#{$size}px {
+      font-size: #{$size}px;
+    }
+  }
+  p {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.mindmap-right-add-node {
+  cursor: pointer;
+  position: fixed;
+  z-index: 99;
+  top: 99px;
+  left: 20px;
+}
+
+.mindmap-bottom-add-node {
+  cursor: pointer;
+  position: fixed;
+  z-index: 99;
+  top: 99px;
+  left: 20px;
+}
+
+.ant-color-picker {
+  z-index: 99999;
+}
+
+.smm-mind-map-container {
+  font-size: 16px;
+}
+
+#hoverModel {
+  position: fixed;
+  z-index: 99;
+  display: none;
+  cursor: pointer;
+}

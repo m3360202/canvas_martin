@@ -1,0 +1,64 @@
+.excalidraw {
+  .search-content-wrapper {
+    z-index: 99;
+    height: 40px;
+    width: 220px;
+    position: fixed;
+    left: 100px;
+    top: 110px;
+
+    .search-input {
+      input {
+        border: none;
+        padding: 0.5rem
+      }
+    }
+
+    .result-panel {
+      min-height: 40px;
+      background: #f6f7f8;
+
+      .empty {
+        text-align: left;
+        padding: 15px;
+      }
+
+      .loading {
+        text-align: left;
+        padding: 35px;
+      }
+    }
+
+    .operate-all {
+      display: flex;
+      padding: 15px;
+      justify-content: space-between;
+
+      .select-all {
+        &:hover {
+          color: #2436B1;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .searched-element {
+    display: flex;
+    padding: 10px 15px;
+
+    &:hover {
+      background-color: #D9E0FF;
+      cursor: pointer;
+    }
+
+    .text {
+      text-align: left;
+      margin-left: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+
+}

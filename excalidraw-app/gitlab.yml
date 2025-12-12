@@ -1,0 +1,47 @@
+# .gitlab-ci.yml
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+
+# 阶段一：构建 Docker 镜像
+build_image:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker build -t $IMAGE_TAG .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $IMAGE_TAG
+  only:
+    - main
+    - master
+
+# 阶段二：测试（可选）
+test_image:
+  stage: test
+  image: $IMAGE_TAG
+  script:
+    - echo "Run your test commands here"
+    # - npm test
+  only:
+    - main
+    - master
+
+# 阶段三：部署
+deploy_image:
+  stage: deploy
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker pull $IMAGE_TAG
+    - docker run -d --name myapp -p 80:80 $IMAGE_TAG
+  only:
+    - main
+    - master

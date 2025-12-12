@@ -1,0 +1,23 @@
+.excalidraw {
+  .mind-map-wrapper {
+    z-index: 9999999999;
+    height: 40px;
+    width: 220px;
+    position: relative;
+    left: 100px;
+    top: 20px;
+
+    .shadow {
+      display: none;
+    }
+
+    .line-style {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px;
+    }
+  }
+
+
+
+}

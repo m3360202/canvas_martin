@@ -1,0 +1,15 @@
+ .excalidraw {
+   .slides-bar {
+     z-index: 999;
+     position: relative;
+     top: 95%;
+     height: 32px;
+     left: 45%;
+     background-color: #A9A9A9;
+
+     .space {
+       width: 100px;
+       display: inline-block;
+     }
+   }
+ }

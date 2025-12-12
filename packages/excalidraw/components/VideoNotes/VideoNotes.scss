@@ -1,0 +1,133 @@
+.excalidraw {
+
+  .video-notes-model-wrapper {
+    max-width: 100vw;
+  }
+
+  .video-notes-wrapper {
+    z-index: 99;
+
+    .video-full-screen-content {
+      height: 100vh;
+
+    }
+
+    .video-notes-model {
+      height: 40px;
+      width: 220px;
+      position: relative;
+      left: 100px;
+      top: 20px;
+
+    }
+
+    .video-notes-fullScreen {
+      height: 100vh;
+
+      width: 100vw;
+      position: fixed;
+      top: 0;
+
+    }
+
+    .shadow {
+      display: none;
+    }
+
+    .line-style {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px;
+    }
+  }
+
+  .video-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+
+    span {
+      cursor: pointer;
+    }
+
+    .right {
+      display: flex;
+      justify-content: space-between;
+      width: 90px;
+
+
+    }
+  }
+
+
+  .video-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    height: 60vh;
+
+    .you-tube-container {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .left {
+      width: 60%;
+    }
+
+    .right {
+      width: 40%;
+      height: 90%;
+      overflow: scroll;
+      padding: 0 0 0 20px;
+
+
+      .one-note {
+        white-space: pre-wrap;
+        cursor: pointer;
+        text-align: left;
+        background-color: #F5F5F5;
+        margin-bottom: 15px;
+
+        &:hover {
+          background-color: #E6E6E6;
+
+          & .one-header-right {
+            display: initial
+          }
+        }
+
+        .one-header-right {
+          display: none;
+
+          position: absolute;
+          right: 30px;
+
+        }
+
+        .one-header {
+          display: flex;
+          justify-content: space-between;
+
+
+
+        }
+      }
+
+      .one-note-acitve {
+        background-color: #d8f1fd !important;
+      }
+
+      .bottom {
+        display: flex;
+        justify-content: center;
+        position: absolute;
+        bottom: 22px;
+        left: 70%;
+
+        .input-file {
+          display: none;
+        }
+      }
+    }
+  }
+}

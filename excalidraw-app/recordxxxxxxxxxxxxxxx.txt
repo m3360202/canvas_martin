@@ -1,0 +1,8 @@
+actions/actionProperties 条目选中的弹窗，颜色==的配置..
+constants   初始属性配置.
+components layerui  主界面。。
+
+
+//运行...
+excalidraw-app % npm run start
+ luoxiwen % npm run electron:dev
